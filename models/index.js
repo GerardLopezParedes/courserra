@@ -59,14 +59,14 @@ export const CourseTag = sequelize.define('CourseTag', {
 
 export const Grade = sequelize.define('Grade', {
     grade_id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-    enrollment_id: { type: DataTypes.INTEGER, references: { model: 'enrollments', key: 'enrollment_id' } },
+    enrollment_id: { type: DataTypes.INTEGER, references: { model: Enrollment, key: 'enrollment_id' } },
     exam_date: DataTypes.DATE,
     score: DataTypes.DECIMAL(5, 2)
 }, { tableName: 'grades', timestamps: false });
 
 export const Review = sequelize.define('Review', {
     review_id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
-    enrollment_id: { type: DataTypes.INTEGER, references: { model: 'enrollments', key: 'enrollment_id' } },
+    enrollment_id: { type: DataTypes.INTEGER, references: { model: Enrollment, key: 'enrollment_id' } },
     review_date: DataTypes.DATE,
     rating: DataTypes.INTEGER,
     comment: DataTypes.TEXT
