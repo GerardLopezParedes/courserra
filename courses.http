@@ -3,28 +3,29 @@
 
 
 
-### Afegir una nova tasca
-POST {{baseUrl}}/tasks
-Content-Type: application/json
+### Llistar cursos
+GET {{baseUrl}}/courses
 
-{
-  "title": "Fer cafè",
-  "description": "Preparar un bon cafè abans de codificar",
-  "status": "pending"
-}
-
-### Llistar totes les tasques
+### Llistar students
 GET {{baseUrl}}/students
 
-### Modificar una tasca (substitueix :id per un id real)
-PUT {{baseUrl}}/tasks/1
-Content-Type: application/json
+### Llistar grades
+GET {{baseUrl}}/grades
 
-{
-  "title": "Fer te",
-  "description": "Potser millor un te verd avui",
-  "status": "in_progress"
-}
+### Llistar reviews
+GET {{baseUrl}}/reviews
 
-### Eliminar una tasca (substitueix :id per un id real)
-DELETE {{baseUrl}}/tasks/1
+### Llistar tags
+GET {{baseUrl}}/tags
+
+### Llistar teachers
+GET {{baseUrl}}/teachers
+
+### Llistar categories
+GET {{baseUrl}}/categories
+
+
+### Llistar enrollments
+GET {{baseUrl}}/enrolls
+
+
