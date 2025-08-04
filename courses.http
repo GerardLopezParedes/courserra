@@ -6,8 +6,20 @@
 ### Llistar cursos
 GET {{baseUrl}}/courses
 
+### Llistar cursos
+GET {{baseUrl}}/courses/students
+
+
+### Llistar cursos
+GET {{baseUrl}}/courses/3/students
+
+### Llistar cursos
+GET {{baseUrl}}/courses/12
+
+
+
 ### Llistar students
-GET {{baseUrl}}/students
+GET {{baseUrl}}/students/3
 
 ### Llistar grades
 GET {{baseUrl}}/grades
@@ -20,6 +32,15 @@ GET {{baseUrl}}/tags
 
 ### Llistar teachers
 GET {{baseUrl}}/teachers
+
+### Llistar teachers with courses
+GET {{baseUrl}}/teachers/courses
+
+### Llistar teachers with courses
+GET {{baseUrl}}/teachers/students
+
+
+
 
 ### Llistar categories
 GET {{baseUrl}}/categories

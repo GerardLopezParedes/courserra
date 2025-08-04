@@ -77,6 +77,8 @@ export const Review = sequelize.define('Review', {
 // Course -> Teacher & Category
 Course.belongsTo(Teacher, { foreignKey: 'teacher_id' });
 Course.belongsTo(Category, { foreignKey: 'category_id' });
+Teacher.hasMany(Course, { foreignKey: 'teacher_id' });
+Category.hasMany(Course, { foreignKey: 'category_id' });
 
 // Course <-> Tag (Many-to-Many)
 Course.belongsToMany(Tag, { through: CourseTag, foreignKey: 'course_id' });
