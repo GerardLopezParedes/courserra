@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contenido genérico</title>
+</head>
+<body>
+  <h1 id="title">Cargando...</h1>
+  <div id="content"></div>
+
+  <script>
+    // Ejemplo: obtener parámetro "type" de la URL: ?type=students
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get('type') || 'students';
+
+    document.getElementById('title').innerText = `Listado de ${type}`;
+
+    fetch(`/${type}`)
+      .then(res => res.json())
+      .then(data => {
+        const contentDiv = document.getElementById('content');
+        if (Array.isArray(data)) {
+          const ul = document.createElement('ul');
+          data.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = JSON.stringify(item);
+            ul.appendChild(li);
+          });
+          contentDiv.appendChild(ul);
+        } else {
+          contentDiv.textContent = JSON.stringify(data);
+        }
+      })
+      .catch(err => {
+        document.getElementById('content').textContent = 'Error al cargar datos.';
+        console.error(err);
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+### 1. Login para obtener token
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin"
+}
+
+### 2. Guardar token y probar endpoint protegido
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer {{token}}
+
+### Variables
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc1NDM4NzA1MywiZXhwIjoxNzU0MzkwNjUzfQ.cCRUcx5i4tB3zsp4-t_ve-98-Q_IKiI1BDZGpaWgPc4
+@baseUrl = http://localhost:3005
